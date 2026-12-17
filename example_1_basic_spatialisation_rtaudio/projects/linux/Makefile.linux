@@ -3,7 +3,7 @@
 MAKEFILE_DIR := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
 PROJECT_ROOT := $(abspath $(MAKEFILE_DIR)/../..)
 
-CC       = g++
+CXX      = g++
 BRT      = $(HOME)/BRTLibrary
 RTAUDIO  = $(BRT)/include/third_party_libraries/rtaudio
 
@@ -18,23 +18,22 @@ CXXFLAGS = -std=c++17 -O3 -DNDEBUG -march=native -Wall
 LDFLAGS  = -lasound -lz -lm -lpthread -Wl,--as-needed
 
 HEADERS  = $(wildcard $(PROJECT_ROOT)/src/*.h $(PROJECT_ROOT)/src/*.hpp)
-OBJS     = $(PROJECT_ROOT)/build/BasicSpatialisationRTAudio.o $(PROJECT_ROOT)/build/RtAudio.o
+OBJS     = $(PROJECT_ROOT)/projects/linux/build/BasicSpatialisationRTAudio.o $(PROJECT_ROOT)/projects/linux/build/RtAudio.o
 SRC      = $(PROJECT_ROOT)/src/BasicSpatialisationRTAudio.cpp
-TARGET   = $(PROJECT_ROOT)/bin/BasicSpatialisationRTAudio
+TARGET   = $(PROJECT_ROOT)/projects/linux/BasicSpatialisationRTAudio
 
 all: $(TARGET)
 
 $(TARGET): $(OBJS)
-	@mkdir -p $(PROJECT_ROOT)/bin
 	$(CXX) -o $@ $(OBJS) $(LIB_A) $(LDFLAGS)
 
-$(PROJECT_ROOT)/build/BasicSpatialisationRTAudio.o: $(SRC) $(HEADERS)
-	@mkdir -p $(PROJECT_ROOT)/build
+$(PROJECT_ROOT)/projects/linux/build/BasicSpatialisationRTAudio.o: $(SRC) $(HEADERS)
+	@mkdir -p $(PROJECT_ROOT)/projects/linux/build
 	$(CXX) -c $(SRC) -o $@ $(CXXFLAGS) $(INC_DIR)
 
-$(PROJECT_ROOT)/build/RtAudio.o: $(RTAUDIO)/RtAudio.cpp $(RTAUDIO)/RtAudio.h
-	@mkdir -p $(PROJECT_ROOT)/build
+$(PROJECT_ROOT)/projects/linux/build/RtAudio.o: $(RTAUDIO)/RtAudio.cpp $(RTAUDIO)/RtAudio.h
+	@mkdir -p $(PROJECT_ROOT)/projects/linux/build
 	$(CXX) -c $(RTAUDIO)/RtAudio.cpp -o $@ $(CXXFLAGS) -D__LINUX_ALSA__ $(INC_DIR)
 
 clean:
-	@rm -rf $(PROJECT_ROOT)/build $(PROJECT_ROOT)/bin
+	@rm -rf $(PROJECT_ROOT)/projects/linux/build $(TARGET)

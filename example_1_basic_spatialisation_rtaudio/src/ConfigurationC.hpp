@@ -8,12 +8,12 @@
 #define LISTENER_HRTF_MODEL_ID "listenerHRTF"
 #define LISTENER_BRIR_MODEL_ID "listenerAmbisonicBRIR"
 
-#define SOFA1_FILEPATH "../resources/hrtf.sofa"
-#define SOFA2_FILEPATH "../resources/3DTI_BRIR_Trapezoid_44100Hz_3D.sofa"
+#define SOFA1_FILEPATH "../../resources/hrtf.sofa"
+#define SOFA2_FILEPATH "../../resources/3DTI_BRIR_Trapezoid_44100Hz_3D.sofa"
 
-#define ILD_NearFieldEffect_44100 "../resources/NearFieldCompensation_ILD_44100.sofa"
-#define ILD_NearFieldEffect_48000 "../resources/NearFieldCompensation_ILD_48000.sofa"
-#define ILD_NearFieldEffect_96000 "../resources/NearFieldCompensation_ILD_96000.sofa"
+#define ILD_NearFieldEffect_44100 "../../resources/NearFieldCompensation_ILD_44100.sofa"
+#define ILD_NearFieldEffect_48000 "../../resources/NearFieldCompensation_ILD_48000.sofa"
+#define ILD_NearFieldEffect_96000 "../../resources/NearFieldCompensation_ILD_96000.sofa"
 
 
 class CConfigurationC
