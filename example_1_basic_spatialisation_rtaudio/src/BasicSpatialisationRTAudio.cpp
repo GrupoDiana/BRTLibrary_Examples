@@ -215,7 +215,7 @@ int ShowSelectAudioDeviceMenu() {
 		std::cin >> selectAudioDevice;
 		std::cin.clear();
 		std::cin.ignore(INT_MAX, '\n');
-	} while (!(selectAudioDevice > -1 && selectAudioDevice <= connectedAudioDevices));
+	} while (!(selectAudioDevice > -1 && selectAudioDevice < connectedAudioDevices));
     std::cout << std::endl;
 	return deviceIds[selectAudioDevice];
 }
@@ -263,6 +263,8 @@ void audioProcess(Common::CEarPair<CMonoBuffer<float>> & bufferOutput, int uiBuf
     
     // Declaration of stereo buffer
     Common::CEarPair<CMonoBuffer<float>> bufferProcessed;
+    bufferProcessed.left.resize(uiBufferSize);
+    bufferProcessed.right.resize(uiBufferSize);
     
     source1BRT->SetBuffer(source1Input);           // Set samples in the sound source
     source2BRT->SetBuffer(source2Input);             // Set samples in the sound source        

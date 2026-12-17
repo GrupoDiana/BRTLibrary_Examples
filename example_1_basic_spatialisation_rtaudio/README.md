@@ -11,7 +11,7 @@ How to Build and Run in Windows
 
 2. Before using RtAudio:
 
-The developer needs to specify by the use of preprocessor definitions which APIs they want to use in order to RtAudio to compile them and be able to use them. By default, the Visual Studio solution provided compiles WASAPI by defining ____WINDOWS_WASAPI____. Depending on the audio output device and the OS used, this may be subject to change by the user. Further information can be found in: https://www.music.mcgill.ca/~gary/rtaudio/compiling.html
+The developer needs to specify by the use of preprocessor definitions which APIs they want to use in order to RtAudio to compile them and be able to use them. By default, the Visual Studio solution provided compiles WASAPI by defining ____WINDOWS_WASAPI____. Depending on the audio output device and the OS used, this may be subject to change by the user. Further information can be found in: https://caml.music.mcgill.ca/~gary/rtaudio/compiling.html
 
 3. Open the solution `BasicSpatializationRTAudio.sln` located at 
 `localPath\BRTLibrary_Examples\example_1_basic_spatialisation_rtaudio\projects\vstudio` 

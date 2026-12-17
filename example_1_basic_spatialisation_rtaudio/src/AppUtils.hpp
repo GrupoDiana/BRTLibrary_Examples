@@ -7,7 +7,7 @@
 
 #define HRTFRESAMPLINGSTEP 15
 
-static class AppUtils {
+class AppUtils {
 public:
     static bool LoadHRTFSofaFile(const std::string & _filePath, std::shared_ptr<BRTServices::CSphericalInterpolatedFIRTable> hrtf) {
                 
@@ -25,7 +25,7 @@ public:
             return false;
         }
 		std::cout << std::endl << "Loadind HRTF SOFA File....." << std::endl << std::endl;
-        bool result = sofaReader.ReadHRTFFromSofa(_filePath, hrtf, HRTFRESAMPLINGSTEP, BRTServices::TEXTRAPOLATION_METHOD::nearest_point);
+        bool result = sofaReader.ReadHRTFFromSofa(_filePath, "", hrtf, HRTFRESAMPLINGSTEP, BRTServices::TEXTRAPOLATION_METHOD::nearest_point);
         if (result) {
             std::cout << ("HRTF Sofa file loaded successfully.") << std::endl;            
             return true;
@@ -54,7 +54,7 @@ public:
             return false;
         }
         std::cout << std::endl << "Loadind BRIR SOFA File....." << std::endl << std::endl;
-        bool result = sofaReader.ReadBRIRFromSofa(_filePath, brir, _fadeWindowThreshold, _fadeInWindowRiseTime, _fadeOutWindowThreshold, _fadeOutWindowRiseTime);
+        bool result = sofaReader.ReadBRIRFromSofa(_filePath, "", brir, _fadeWindowThreshold, _fadeInWindowRiseTime, _fadeOutWindowThreshold, _fadeOutWindowRiseTime);
         if (result) {
             std::cout << ("BRIR Sofa file loaded successfully.") << std::endl;            
             return true;
